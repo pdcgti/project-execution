@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTI Project Management Workflow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1e40af;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #1e40af;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #93c5fd;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            color: #2563eb;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #3b82f6;
+            font-size: 1.1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .stage {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        
+        .stage.placeholder {
+            background: #fef3c7;
+            border-left-color: #f59e0b;
+        }
+        
+        .stage-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .stage-number {
+            background: #3b82f6;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .placeholder .stage-number {
+            background: #f59e0b;
+        }
+        
+        .stage-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        
+        .kpi {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 8px 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #166534;
+        }
+        
+        .kpi::before {
+            content: "⏱️ KPI: ";
+            font-weight: bold;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            padding: 8px 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #92400e;
+        }
+        
+        .warning::before {
+            content: "⚠️ ";
+        }
+        
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .section-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        
+        .principles-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        
+        strong {
+            color: #1e40af;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e5e7eb;
+            margin: 30px 0;
+        }
+        
+        .critical {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .critical strong {
+            color: #dc2626;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            
+            .stage {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GTI Project Management Workflow</h1>
+        <p class="subtitle">End-to-end process for managing projects from creation to delivery</p>
+        
+        <hr>
+        
+        <h2>Workflow Stages</h2>
+        
+        <div class="stage placeholder">
+            <div class="stage-header">
+                <div class="stage-number">1</div>
+                <div class="stage-title">Project Ingestion</div>
+            </div>
+            <p><strong>Status:</strong> Placeholder (to be defined)</p>
+            <p><strong>Description:</strong> Client creates project on platform OR GTI creates on client's behalf</p>
+            <div class="warning">Process details to be documented separately</div>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">2</div>
+                <div class="stage-title">Acknowledge the Project Internally</div>
+            </div>
+            <div class="kpi">Within 3 working hours (standard scopes) / 1 working day (non-standard)</div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>CX Lead monitors #cx-project-updates Slack channel</li>
+                <li>React with 👀 emoji to claim ownership</li>
+                <li>Check client allocation spreadsheet</li>
+            </ul>
+            <p><strong>Key Point:</strong> If outside business hours, another team member acknowledges and hands over</p>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">3</div>
+                <div class="stage-title">Analyze the Scope</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Ensure scope is clear and requirements understood</li>
+                <li>Apply correct template (client-specific or GTI standard)</li>
+                <li>Verify all required documents are present</li>
+                <li>Identify any clarification needs</li>
+            </ul>
+            <div class="critical">
+                <strong>Critical:</strong> Applying the right template is essential for successful project delivery
+            </div>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">4</div>
+                <div class="stage-title">Communicate with the Client</div>
+            </div>
+            <div class="kpi">Respond within 2 working hours</div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Acknowledge via Client-GTI platform chat</li>
+                <li>Advise that project will be priced and matched</li>
+                <li>For first project only: also send email</li>
+                <li>Clarify any scope questions via platform chat</li>
+            </ul>
+            <p><strong>For non-standard scoping, confirm:</strong></p>
+            <ul>
+                <li>Subject identifiers and details</li>
+                <li>Exact number of subjects</li>
+                <li>Languages and depth of research</li>
+                <li>Required databases/sources</li>
+                <li>Research use case and context</li>
+            </ul>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">5</div>
+                <div class="stage-title">Price the Project</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Set client price according to rate card</li>
+                <li>Select correct currency (GBP, EUR, or USD)</li>
+                <li>Check client-specific pricing requirements</li>
+                <li>For POC/trial projects: enter actual price (even if £0) and tick "POC Project" flag</li>
+            </ul>
+            <p><strong>Note:</strong> Currency selection affects both client and Network Partner pricing</p>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">6</div>
+                <div class="stage-title">Match the Project</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Create assignments in "Assignments" tab</li>
+                <li>Select scope elements for each partner</li>
+                <li>Choose Network Partners based on capability, price, reliability</li>
+                <li>Set partner fees (meeting margin targets)</li>
+                <li>Set due dates (1-2 days before client deadline)</li>
+                <li>Create QA assignment if needed</li>
+                <li>Send matches to partners</li>
+            </ul>
+            <p><strong>Considerations:</strong></p>
+            <ul>
+                <li>Local vs multinational investigation</li>
+                <li>Open-source vs human source enquiries</li>
+                <li>Required licenses or sector expertise</li>
+                <li>On-the-ground requirements</li>
+            </ul>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">7</div>
+                <div class="stage-title">Ensure Project Activation</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Monitor for client activation</li>
+                <li>Remind client if not activated within 1-2 days</li>
+                <li>Adjust deadlines if activation delayed</li>
+                <li>Activate all non-lead assignments manually</li>
+                <li>Some clients require GTI to activate on their behalf</li>
+            </ul>
+            <p><strong>Note:</strong> Lead NP assignment activates automatically upon project activation</p>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">8</div>
+                <div class="stage-title">Monitor Project Delivery</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Monitor client and partner chats throughout project</li>
+                <li>Check in with partners 1-2 days before deadline</li>
+                <li>Communicate any potential delays to client early</li>
+                <li>Facilitate partner questions or concerns</li>
+            </ul>
+            <p><strong>Goal:</strong> Ensure timely delivery and smooth execution</p>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">9</div>
+                <div class="stage-title">Ensure Report is Drafted</div>
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Partners deliver reports to their assignments</li>
+                <li>Verify report submission before deadline</li>
+            </ul>
+            <div class="warning">Process will be updated after Report Builder launch</div>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">10</div>
+                <div class="stage-title">Ensure QA is Conducted</div>
+            </div>
+            <div class="kpi">NP deadline set 1-2 days before client deadline</div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li>Designated QAer (internal or external) conducts QA</li>
+                <li>Facilitate discussion between QAer and partner if needed</li>
+                <li>Follow client-specific QA processes (e.g., F001 has unique process)</li>
+            </ul>
+            <p><strong>Resources:</strong></p>
+            <ul>
+                <li>Standard QA process document</li>
+                <li>External QAer fee guidance</li>
+            </ul>
+        </div>
+        
+        <div class="stage">
+            <div class="stage-header">
+                <div class="stage-number">11</div>
+                <div class="stage-title">Ensure Final Delivery</div>
+            </div>
+            <div class="critical">
+                <strong>Critical:</strong> Only GTI Admins can publish reports to clients
+            </div>
+            <p><strong>Actions:</strong></p>
+            <ul>
+                <li><strong>If internal QA:</strong> QAer uploads and publishes finished report</li>
+                <li><strong>If external QA:</strong> CX Lead takes report from QAer, uploads to "Reports" tab, and publishes</li>
+                <li>Send notification to client (system automatic + optional manual message)</li>
+                <li>For some clients: deliver via client's own platform (check client-specific processes)</li>
+            </ul>
+            <p><strong>Accountability:</strong> CX Lead ultimately responsible for timely publication</p>
+        </div>
+        
+        <hr>
+        
+        <h2>Key Principles</h2>
+        
+        <div class="principles-box">
+            <h3>Ownership</h3>
+            <ul>
+                <li>CX Lead has final accountability for assigned projects</li>
+                <li>Must ensure every step is completed timely and meets quality standards</li>
+                <li>Responsible for creating and maintaining client documentation</li>
+            </ul>
+            
+            <h3>Communication Standards</h3>
+            <ul>
+                <li>Respond to client messages within 2 working hours</li>
+                <li>Use platform chats for client communication (preferred over email)</li>
+                <li>Slack notifications in #cx-gti-all-channels and #cx-client-gti-chat</li>
+                <li>React with ✅ when handling client messages</li>
+            </ul>
+            
+            <h3>Quality & Support</h3>
+            <ul>
+                <li>Extra attention for new clients' first projects</li>
+                <li>Monitor throughout project lifecycle</li>
+                <li>Escalate issues to Director of Client Success</li>
+                <li>Document client-specific processes and requirements</li>
+            </ul>
+        </div>
+        
+        <hr>
+        
+        <h2>Common Exceptions</h2>
+        
+        <div class="section-box">
+            <h3>Creating Projects on Client's Behalf</h3>
+            <ul>
+                <li>Use designated client account (e.g., "D008 Operations")</li>
+                <li>Often requires GTI to activate project</li>
+                <li>May require alternative report delivery method</li>
+            </ul>
+            
+            <h3>Price Adjustments</h3>
+            <ul>
+                <li><strong>Pre-completion:</strong> adjust in project (use "Adjustments" button for client, "lock" button for NP)</li>
+                <li><strong>Post-completion:</strong> create new project for additional work</li>
+            </ul>
+            
+            <h3>POC Projects</h3>
+            <ul>
+                <li>Get handover form from commercial team</li>
+                <li>Understand special context and requirements</li>
+                <li>Use client-specific GTI account</li>
+                <li>Tick "POC Project" billing flag</li>
+                <li>May assign multiple partners to same scope</li>
+            </ul>
+            
+            <h3>Project Closure</h3>
+            <ul>
+                <li><strong>Pre-activation:</strong> Close directly (any GTI Admin)</li>
+                <li><strong>Post-activation:</strong> Raise incident if no costs incurred, or complete project if costs exist</li>
+            </ul>
+        </div>
+        
+        <hr>
+        
+        <h2>Tools & Resources</h2>
+        <ul>
+            <li><strong>Rate Card:</strong> 2024 GTI Price List</li>
+            <li><strong>Client Allocation:</strong> Internal Clients folder</li>
+            <li><strong>Client Codes:</strong> Centralized spreadsheet</li>
+            <li><strong>Matching Guidelines:</strong> Partner selection criteria</li>
+            <li><strong>QA Process:</strong> Standard and client-specific documentation</li>
+            <li><strong>Regional Information:</strong> Consolidated global availability data</li>
+        </ul>
+    </div>
+</body>
+</html>
